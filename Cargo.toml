@@ -11,8 +11,8 @@ repository = "https://github.com/datafusion-contrib/datafusion-functions-json/"
 rust-version = "1.95.0"
 
 [dependencies]
-datafusion-common = { version = "56", default-features = false }
-datafusion-expr = { version = "56", default-features = false, features = [
+datafusion-common = { version = "57.0.0-dev", default-features = false }
+datafusion-expr = { version = "57.0.0-dev", default-features = false, features = [
     "sql",
 ] }
 jiter = "0.17.0"
@@ -22,7 +22,7 @@ serde_json = "1"
 
 [dev-dependencies]
 codspeed-criterion-compat = "5.0.2"
-datafusion = { version = "56", default-features = false, features = [
+datafusion = { version = "57.0.0-dev", default-features = false, features = [
     "nested_expressions",
     "sql",
 ] }
@@ -41,7 +41,10 @@ pedantic = { level = "deny", priority = -1 }
 name = "main"
 harness = false
 
-# [patch.crates-io]
+[patch.crates-io]
+datafusion = { git = "https://github.com/pydantic/datafusion.git", branch = "pydantic-main" }
+datafusion-common = { git = "https://github.com/pydantic/datafusion.git", branch = "pydantic-main" }
+datafusion-expr = { git = "https://github.com/pydantic/datafusion.git", branch = "pydantic-main" }
 # datafusion = { git = "https://github.com/apache/datafusion.git", rev = "d47bd599ee911eb4be018595b860341ff437ccb1" }
 # datafusion-common = { git = "https://github.com/apache/datafusion.git", rev = "d47bd599ee911eb4be018595b860341ff437ccb1" }
 # datafusion-expr = { git = "https://github.com/apache/datafusion.git", rev = "d47bd599ee911eb4be018595b860341ff437ccb1" }
